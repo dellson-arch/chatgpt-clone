@@ -1,0 +1,15 @@
+:root{
+  --bg: hsl(210 30% 98%);
+  --card: #ffffff;
+  --accent: hsl(220 90% 56%);
+  --text: hsl(220 12% 12%);
+  --muted: hsl(220 14% 60%);
+  --glass: rgba(255,255,255,0.6);
+  --radius: 12px;
+  --input-h: 48px;
+  --shadow: 0 6px 18px rgba(17,24,39,0.06);
+  --transition: 180ms cubic-bezier(.2,.8,.2,1);
+  --max-width: 420px;
+  --page-padding: 20px;
+  font-synthesis: none;
+}
