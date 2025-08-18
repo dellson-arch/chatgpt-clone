@@ -1,0 +1,41 @@
+
+<!-- form styles that consume the variables -->
+  <link rel="stylesheet" href="/styles/auth-form.css">
+</head>
+<body>
+  <main class="auth-container" aria-labelledby="login-heading">
+    <form class="auth-card" action="/auth/login" method="POST" novalidate>
+      <!-- theme toggle -->
+      <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle theme" aria-pressed="false">
+        <svg class="icon sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+        </svg>
+        <svg class="icon moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </button>
+
+      <h1 id="login-heading" class="brand">Welcome back</h1>
+
+      <label class="sr-only" for="identifier">Email or username</label>
+      <input id="identifier" name="identifier" type="text" inputmode="text" autocomplete="username" required placeholder="Email or username" />
+
+      <label class="sr-only" for="password">Password</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" required placeholder="Password" />
+
+      <div style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;">
+        <label style="display:inline-flex;align-items:center;gap:8px;font-size:.9rem;color:var(--muted);">
+          <input type="checkbox" name="remember" style="width:16px;height:16px;border-radius:4px;vertical-align:middle" />
+          Remember
+        </label>
+        <a href="/auth/forgot" style="font-size:.9rem;color:var(--accent);text-decoration:none;">Forgot?</a>
+      </div>
+
+      <button type="submit" class="btn-primary">Sign in</button>
+    </form>
+  </main>
+
+  <script src="/scripts/script.js" defer></script>
+</body>
+</html>

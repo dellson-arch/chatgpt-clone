@@ -1,7 +1,16 @@
 const express = require('express');
-const {getRegisterController } = require('../controllers/auth.controller')
+const {getRegisterController , postRegisterController, getLoginController,postLoginController} = require('../controllers/auth.controller')
 const router = express.Router();
 
-router.get('/register',getRegisterController)
+// router.get('/register',getRegisterController)
+// router.post('/register' ,postRegisterController ). //aise bhi likh sakte hai and neeche wala tarike se bhi likh sakte hai
+
+router.route('/register')
+    .get(getRegisterController)
+    .post(postRegisterController)
+
+router.route('/login')
+  .get(getLoginController)
+  .post(postLoginController)
 
 module.exports = router

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Chat UI</title>
+
+  <link rel="stylesheet" href="/styles/theme.css">
+  <link rel="stylesheet" href="/styles/auth-form.css">
+</head>
+<body>
+  <div class="app" data-theme="light">
+    <!-- topbar (visible on mobile) -->
+    <header class="topbar">
+      <button type="button" class="menu-btn" id="menuBtn" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false">☰</button>
+      <div class="brand">ChatGPT</div>
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle theme">🌙</button>
+    </header>
+
+    <div class="layout">
+      <!-- left sidebar: conversation list -->
+      <aside id="sidebar" class="sidebar" aria-label="Conversations" aria-hidden="false">
+        <div class="sidebar-inner">
+          <div class="brand-compact">ChatGPT</div>
+
+          <nav class="chats-list" id="chatsList" aria-label="Previous chats">
+            <button class="chat-item active" tabindex="0">What is Poppins</button>
+            <button class="chat-item" tabindex="0">Fix login function</button>
+            <button class="chat-item" tabindex="0">Life satisfaction advice</button>
+            <button class="chat-item" tabindex="0">Query with OR condition</button>
+          </nav>
+
+          <div class="sidebar-footer">Nayan Mahato — Free</div>
+        </div>
+      </aside>
+
+      <!-- main chat column -->
+      <main class="chat" id="chat" role="main">
+        <div class="chat-header">
+          <h2 class="chat-title">What is Poppins</h2>
+        </div>
+
+        <ul class="messages" id="messages" aria-live="polite"></ul>
+
+        <form class="composer" id="composer" autocomplete="off" aria-label="Send message">
+          <label class="sr-only" for="input">Type a message</label>
+          <input id="input" name="message" type="text" placeholder="Ask anything" />
+          <button type="submit" class="btn-primary" id="sendBtn">Send</button>
+        </form>
+      </main>
+    </div>
+  </div>
+
+  <!-- mobile overlay for sidebar -->
+  <div id="sidebarOverlay" class="sidebar-overlay" aria-hidden="true"></div>
+
+  <div id="toast" class="toast" aria-hidden="true"></div>
+
+  <script src="/scripts/messages.js" defer></script>
+</body>
+</html>
