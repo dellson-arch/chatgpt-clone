@@ -142,16 +142,16 @@
 
   // initial message
   renderMessage('Hello — ask me anything', 'bot');
-   // listen for server AI response
-  if (typeof socket !== "undefined") {
-    socket.on("ai-message-response", function (data) {
-      try {
-        renderMessage(data, "bot");
-      } catch (err) {
-        console.error("Failed to render AI response:", err);
-        renderMessage("⚠️ Error showing AI response.", "bot");
-      }
-    });
-  }
+  // listen for server AI response
+if (typeof socket !== "undefined") {
+  socket.on("ai-message-response", function (data) {
+    try {
+      renderMessage(data, "bot");
+    } catch (err) {
+      console.error("Failed to render AI response:", err);
+      renderMessage("⚠️ Error showing AI response.", "bot");
+    }
+  });
+}
 
 })();
