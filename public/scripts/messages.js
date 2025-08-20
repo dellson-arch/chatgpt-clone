@@ -46,9 +46,18 @@
     if (!text) return; // ignore empty
     renderMessage(text, 'user');          // immediate UX feedback
     if (input) { input.value = ''; input.focus(); }
-    // simulate bot reply (replace with API call as needed)
-    setTimeout(() => renderMessage(`You asked: "${text}" — simulated reply.`, 'bot'), 600);
+    
+    
+    // 🚀 Send message to server via socket.io
+  try {
+    socket.emit('ai-message',  text );
+
+  } catch (err) {
+    console.error("Socket emit failed:", err);
+    renderMessage("⚠️ Error: failed to send your message.", 'bot');
   }
+  }
+ 
 
   // form submit & enter handling
   if (form && input) {
@@ -133,4 +142,16 @@
 
   // initial message
   renderMessage('Hello — ask me anything', 'bot');
+   // listen for server AI response
+  if (typeof socket !== "undefined") {
+    socket.on("ai-message-response", function (data) {
+      try {
+        renderMessage(data, "bot");
+      } catch (err) {
+        console.error("Failed to render AI response:", err);
+        renderMessage("⚠️ Error showing AI response.", "bot");
+      }
+    });
+  }
+
 })();
